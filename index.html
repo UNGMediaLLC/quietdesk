@@ -2511,15 +2511,6 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
   rect(desk,0,0,900,468,18,0x715740);
   rect(desk,0,0,900,448,18,0xa38361);
   for(let i=0;i<14;i++)rect(desk,24,24+i*30,852,1,0,0x5e4935,.12);
-  const disk=new PIXI.Container();
-  desk.addChild(disk);disk.position.set(786,74);
-  rect(disk,5,5,73,77,0,0x715740);
-  rect(disk,0,0,73,77,0,0x294b3e);
-  rect(disk,26,0,39,27,0,0xd1c9ae);
-  rect(disk,47,4,11,19,0,0x536d60);
-  rect(disk,10,40,53,27,0,0xf8f1de);
-  rect(disk,10,40,53,5,0,0xe0ba69);
-  for(let j=0;j<2;j++)rect(disk,16,51+j*6,32,2,0,0x758377);
   for(let y=0;y<3;y++)for(let x=0;x<8;x++)if((x+y)%2===0)
     rect(desk,31+x*6,409+y*6,6,6,0,0xe0ba69);
   const pads=[];
@@ -2551,14 +2542,29 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     rect(pen,-3,47,6,10,2,0x4a3b2d);
     return pen;
   });
-  const calendar=new PIXI.Container();
-  desk.addChild(calendar);calendar.position.set(512,87);
-  rect(calendar,3,7,235,99,6,0x31291e,.24);
-  rect(calendar,0,0,235,99,6,0xe9ddbd);
-  const blocks=[0,1].map(i=>{
-    rect(calendar,14+i*108,36,98,49,3,0xd1c9ae);
-    rect(calendar,14+i*108,18,52,4,2,0x617364);
-    return rect(calendar,21+i*108,45,83,29,3,i?0xd6ab64:0x87a690);
+  const laptop=new PIXI.Container();
+  desk.addChild(laptop);laptop.position.set(538,38);
+  rect(laptop,8,8,318,208,0,0x31291e,.24);
+  rect(laptop,0,0,318,208,0,0x294b3e);
+  rect(laptop,12,12,294,120,0,0xf8f1de);
+  rect(laptop,12,12,294,22,0,0x536d60);
+  rect(laptop,22,19,7,7,0,0xe0ba69);
+  rect(laptop,37,21,61,3,0,0xf8f1de);
+  rect(laptop,12,142,294,54,0,0x758377);
+  for(let y=0;y<3;y++)for(let x=0;x<13;x++)
+    rect(laptop,27+x*20,148+y*10,15,6,0,0x294b3e);
+  rect(laptop,129,179,60,13,0,0x536d60);
+  const stickies=[0xe0ba69,0xa9bd9d,0xd8a37e].map((color,i)=>{
+    rect(laptop,25+i*96,46,78,70,0,0xded4bc);
+    const note=new PIXI.Container();
+    desk.addChild(note);
+    rect(note,-33,-28,74,65,0,0x31291e,.26);
+    rect(note,-37,-32,74,65,0,color);
+    for(let j=0;j<2;j++)rect(note,-25,-18+j*10,48-j*12,3,0,0x536d60);
+    const check=new PIXI.Graphics().moveTo(6,13).lineTo(13,20).lineTo(26,7)
+      .stroke({width:4,color:0x294b3e});
+    note.addChild(check);
+    return {note,check};
   });
   const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10);};
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -2587,7 +2593,12 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
       pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t));
       pen.rotation=mix(1.22-i*.24,0,t);
     });
-    blocks.forEach((block,i)=>block.alpha=ease((p-2-i*.42)/.48));
+    stickies.forEach(({note,check},i)=>{
+      const t=ease((p-1.85-i*.28)/.78);
+      note.position.set(mix([491,623,857][i],602+i*96,t),mix([119,289,229][i],118,t));
+      note.rotation=mix([-.25,.23,-.31][i],0,t);
+      check.alpha=ease((t-.76)/.24);
+    });
     document.documentElement.dataset.deskProgress=(p/4).toFixed(3);
     app.render();
   }
