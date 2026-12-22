@@ -2534,6 +2534,12 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     rect(slide,-80,-21+i*23,8,8,2,0x7b9e85);
     rect(slide,-64,-19+i*23,125-i*12,4,2,0x557364,.66);
   }
+  const notebook=new PIXI.Container();
+  desk.addChild(notebook);notebook.position.set(547,343);
+  rect(notebook,5,7,181,88,0,0x31291e,.28);
+  rect(notebook,0,0,181,88,0,0x294b3e);
+  rect(notebook,5,12,171,70,0,0xf8f1de);
+  for(let i=0;i<4;i++)rect(notebook,16,28+i*13,148,2,0,0x758377,.46);
   const pens=[0xbd7752,0xe0ba69,0x587e79].map(color=>{
     const pen=new PIXI.Container();
     desk.addChild(pen);
@@ -2542,6 +2548,12 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     rect(pen,-3,47,6,10,2,0x4a3b2d);
     return pen;
   });
+  for(let i=0;i<9;i++){
+    const x=14+i*19;
+    rect(notebook,x-2,16,9,6,0,0x536d60);
+    desk.addChild(new PIXI.Graphics().roundRect(547+x,342,5,21,2)
+      .stroke({width:2,color:0xbeb89f}));
+  }
   const laptop=new PIXI.Container();
   desk.addChild(laptop);laptop.position.set(538,38);
   rect(laptop,8,8,318,208,0,0x31291e,.24);
@@ -2589,6 +2601,12 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
       pad.rotation=mix(.19-i*.29,0,t);
     });
     pens.forEach((pen,i)=>{
+      if(i===1){
+        const align=ease((p-1.05)/.42), insert=ease((p-1.47)/.47);
+        pen.position.set(mix(708,786,align)-148*insert,mix(313,352,align));
+        pen.rotation=mix(.98,Math.PI/2,align);
+        return;
+      }
       const t=ease(p-1);
       pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t));
       pen.rotation=mix(1.22-i*.24,0,t);
