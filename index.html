@@ -102,6 +102,7 @@ html.ride body{background:#263c33}
 @media(max-width:44rem){.ride main>section{padding-top:52svh}}
 </style><style>
 html.ride{scroll-snap-type:y mandatory}
+html.ride.desk-travelling{scroll-snap-type:none}
 .ride footer{scroll-snap-align:end}
 /* Match the Pixi desk's 492px shadow edge at the rendered scale. */
 .ride main>section{scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-start;padding-top:calc(max(12px,2.5dvh) + min(52.48vw,44.154dvh) + 16px);padding-bottom:1.25rem}
@@ -2510,6 +2511,37 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
   app.canvas.setAttribute('aria-hidden','true');
   document.body.prepend(app.canvas);
   document.documentElement.classList.add('ride');
+  const root=document.documentElement;
+  let travelFrame=0;
+  function stopTravel(){
+    cancelAnimationFrame(travelFrame);
+    root.classList.remove('desk-travelling');
+  }
+  addEventListener('wheel',stopTravel,{passive:true});
+  addEventListener('touchstart',stopTravel,{passive:true});
+  document.querySelector('main').addEventListener('click',event=>{
+    const link=event.target.closest('.beat-nav a,.hero a.cta');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||motion.matches)return;
+    const target=document.getElementById(link.hash.slice(1));
+    if(!target)return;
+    event.preventDefault();
+    stopTravel();
+    root.classList.add('desk-travelling');
+    const from=scrollY,to=target.getBoundingClientRect().top+from;
+    const duration=Math.min(4200,Math.max(950,Math.abs(to-from)*1.2));
+    const start=performance.now();
+    function travel(now){
+      if(motion.matches){stopTravel();target.scrollIntoView();return;}
+      const t=Math.min(1,(now-start)/duration);
+      scrollTo(0,from+(to-from)*t*t*(3-2*t));
+      if(t<1)travelFrame=requestAnimationFrame(travel);
+      else{
+        if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+        stopTravel();
+      }
+    }
+    travelFrame=requestAnimationFrame(travel);
+  });
   const desk=new PIXI.Container();
   app.stage.addChild(desk);
   const rect=(parent,x,y,w,h,r,color,alpha=1)=>{
