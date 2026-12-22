@@ -2528,7 +2528,8 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     stopTravel();
     root.classList.add('desk-travelling');
     const from=scrollY,to=target.getBoundingClientRect().top+from;
-    const duration=Math.min(4200,Math.max(950,Math.abs(to-from)*1.2));
+    const quickTravel=link.matches('.beat-nav a[href="#start"],.hero a.cta[href="#quote"]');
+    const duration=Math.min(4200,Math.max(950,Math.abs(to-from)*1.2))/(quickTravel?2:1);
     const start=performance.now();
     function travel(now){
       if(motion.matches){stopTravel();target.scrollIntoView();return;}
@@ -2661,7 +2662,7 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
         return;
       }
       const t=ease(p-1);
-      pen.position.set(mix(647+i*61,774+i*22,t)+fileSlide*(i===0?12:0),mix(329-i*16,318,t)+fileSlide*9/scale);
+      pen.position.set(mix(647+i*61,774+i*22,t)+fileSlide*(i===0?12+3/scale:0),mix(329-i*16,318,t)+fileSlide*9/scale);
       pen.rotation=mix(1.22-i*.24,0,t);
     });
     stickies.forEach(({note,check},i)=>{
