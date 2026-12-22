@@ -2596,17 +2596,18 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     let k=0;while(k<3&&scrollY>=marks[k+1])k++;
     const p=k+Math.max(0,Math.min(1,(scrollY-marks[k])/Math.max(1,marks[k+1]-marks[k])));
     const glide=ease(p/.72), ink=ease((p-.25)/.30);
-    paper.position.set(mix(212,403,glide),mix(290,235,glide));
+    const fileSlide=ease((p-3.08)/.82);
+    paper.position.set(mix(mix(212,403,glide),796,fileSlide),mix(mix(290,235,glide),385,fileSlide));
     paper.rotation=mix(-.27,0,glide);
-    paper.scale.set(mix(.9,1.18,glide));
+    paper.scale.set(mix(mix(.9,1.18,glide),.84,fileSlide));
     notes.alpha=1-ink;slide.alpha=ink;
     pads.forEach((pad,i)=>{
       const t=ease((p-.82-i*.08)/.94);
-      pad.position.set(mix(115+i*89,150+i*5,t),mix(121+i*34,362+i*5,t));
+      pad.position.set(mix(115+i*89,171,t),mix(121+i*34,362+i*5,t));
       pad.rotation=mix(.19-i*.29,0,t);
     });
     const close=ease((p-1.95)/.45), stow=ease((p-2.4)/.75);
-    notebook.position.set(mix(550,133,stow),mix(284,28,stow));
+    notebook.position.set(mix(550,80,stow),mix(284,28,stow));
     cover.scale.x=close;
     cover.visible=close>0;
     pens.forEach((pen,i)=>{
@@ -2617,7 +2618,8 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
         return;
       }
       const t=ease(p-1);
-      pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t));
+      pen.position.set(mix(647+i*61,774+i*22,t),mix(mix(329-i*16,318,t),283,fileSlide));
+      pen.scale.set(mix(1,.64,fileSlide));
       pen.rotation=mix(1.22-i*.24,0,t);
     });
     stickies.forEach(({note,check},i)=>{
