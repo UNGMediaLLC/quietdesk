@@ -131,6 +131,15 @@ h1,h2{letter-spacing:-.035em}
 .beat-nav a,.cta{border-radius:0;border:2px solid var(--chrome);box-shadow:2px 2px 0 var(--bevel)}
 .beat-nav a{text-decoration:none}
 .beat-nav a:hover{background:var(--amber);color:var(--ink)}
+#quote:focus{outline:none}
+#quote:is(:target,:focus) h2{background:#ffedbd;box-shadow:inset 0 -.15em var(--amber)}
+@media(prefers-reduced-motion:no-preference){
+  #quote:is(:target,:focus) h2{animation:quote-arrival .65s ease-out both}
+}
+@keyframes quote-arrival{
+  0%,100%{transform:translateY(0)}
+  42%{transform:translateY(-4px);background:var(--amber)}
+}
 .sample,.deck-note,.slide,.deck-example,.source{border-radius:0!important;box-shadow:none}
 @media(min-width:705px){
   .ride .hero .stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
