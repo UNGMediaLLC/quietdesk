@@ -36,8 +36,7 @@ td:last-child:where(.review){background:#ffe6ad;color:#563b00;font-weight:650}
 .section{padding-block:clamp(1.75rem,5vw,3rem);border-top:1px solid var(--line)}
 .section>p{margin-top:.75rem}
 main{overflow-wrap:anywhere}
-.quote-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-top:.75rem}
-.quote-address{color:var(--green);font-weight:650}
+.quote-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:.75rem}
 .rates{margin:1rem 0}
 .rate{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr) minmax(0,9rem);gap:.8rem;align-items:baseline;border-bottom:1px solid var(--line);padding:.8rem 0}
 .rate dt,.amount{font-weight:750}
@@ -150,9 +149,21 @@ h1,h2{letter-spacing:-.035em}
   .ride .hero h1{font-size:clamp(2rem,4vw,3.1rem);overflow-wrap:normal}
 }
 </style>
+<style>
+header .brand{display:inline-block;padding:.45rem 0;line-height:1.35}
+.desk-splash{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .desk-splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem;background:var(--chrome);pointer-events:none;animation:desk-reveal 1.25s ease both}
+  .desk-splash-card{width:min(100%,20rem);padding:1rem;background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-family:ui-monospace,monospace}
+  .desk-splash-card::after{content:"";display:block;height:.4rem;margin-top:.75rem;background:var(--amber);transform-origin:left;animation:desk-progress .7s steps(8,end) both}
+}
+@keyframes desk-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes desk-reveal{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#">UNG Presence / Services</a></div></header>
+<div class="desk-splash" aria-hidden="true"><div class="desk-splash-card">Quiet Desk / by UNG Media</div></div>
+<header><div class="wrap"><a class="brand" href="#">UNG Presence<br>Quiet Desk / by UNG Media</a></div></header>
 <main class="wrap">
 <section class="hero"><div class="stop">
   <div>
@@ -225,10 +236,10 @@ h1,h2{letter-spacing:-.035em}
     <li><strong>Size and deadline.</strong> Give us a rough slide, row, or file count and the date you need it.</li>
   </ol>
   <p>We ask before using cloud AI tools on your files.</p>
-  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Document%20%26%20Data%20Services%20quote&amp;body=What%20do%20you%20need%20%28presentation%20or%20spreadsheet%29%3F%0D%0APresentation%20audience%20and%20goal%2C%20or%20spreadsheet%20columns%20and%20format%3A%0D%0AApproximate%20slide%2C%20row%2C%20or%20file%20count%3A%0D%0ADeadline%3A%0D%0A%0D%0APlease%20remove%20sensitive%20details%20before%20attaching%20a%20sample.">Email for a quote</a><span class="quote-address">Ungmediallc@gmail.com</span></div>
+  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Document%20%26%20Data%20Services%20quote&amp;body=What%20do%20you%20need%20%28presentation%20or%20spreadsheet%29%3F%0D%0APresentation%20audience%20and%20goal%2C%20or%20spreadsheet%20columns%20and%20format%3A%0D%0AApproximate%20slide%2C%20row%2C%20or%20file%20count%3A%0D%0ADeadline%3A%0D%0A%0D%0APlease%20remove%20sensitive%20details%20before%20attaching%20a%20sample.">Contact for a quote</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">UNG Presence · Document &amp; Data Services</div></footer>
+<footer><div class="wrap">UNG Media - Document and Data Services</div></footer>
 <script>
 /*!
  * PixiJS - v8.8.1
