@@ -2534,12 +2534,6 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     rect(slide,-80,-21+i*23,8,8,2,0x7b9e85);
     rect(slide,-64,-19+i*23,125-i*12,4,2,0x557364,.66);
   }
-  const notebook=new PIXI.Container();
-  desk.addChild(notebook);notebook.position.set(547,343);
-  rect(notebook,5,7,181,88,0,0x31291e,.28);
-  rect(notebook,0,0,181,88,0,0x294b3e);
-  rect(notebook,5,12,171,70,0,0xf8f1de);
-  for(let i=0;i<4;i++)rect(notebook,16,28+i*13,148,2,0,0x758377,.46);
   const pens=[0xbd7752,0xe0ba69,0x587e79].map(color=>{
     const pen=new PIXI.Container();
     desk.addChild(pen);
@@ -2548,10 +2542,21 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     rect(pen,-3,47,6,10,2,0x4a3b2d);
     return pen;
   });
-  for(let i=0;i<9;i++){
-    const x=14+i*19;
-    rect(notebook,x-2,16,9,6,0,0x536d60);
-    desk.addChild(new PIXI.Graphics().roundRect(547+x,342,5,21,2)
+  const notebook=new PIXI.Container();
+  desk.addChild(notebook);
+  rect(notebook,5,6,120,150,0,0x31291e,.28);
+  rect(notebook,0,0,120,150,0,0x294b3e);
+  rect(notebook,17,5,98,140,0,0xf8f1de);
+  for(let i=0;i<8;i++)rect(notebook,28,25+i*14,74,2,0,0x758377,.46);
+  const cover=new PIXI.Container();
+  notebook.addChild(cover);cover.x=17;
+  rect(cover,0,2,101,146,0,0x536d60);
+  rect(cover,13,19,65,22,0,0xe0ba69);
+  rect(cover,21,28,49,3,0,0x294b3e);
+  notebook.addChild(pens[1]);
+  for(let i=0;i<8;i++){
+    const y=12+i*17;
+    notebook.addChild(new PIXI.Graphics().roundRect(1,y,21,5,2)
       .stroke({width:2,color:0xbeb89f}));
   }
   const laptop=new PIXI.Container();
@@ -2597,14 +2602,18 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     notes.alpha=1-ink;slide.alpha=ink;
     pads.forEach((pad,i)=>{
       const t=ease((p-.82-i*.08)/.94);
-      pad.position.set(mix(115+i*89,150+i*5,t),mix(121+i*34,258+i*6,t));
+      pad.position.set(mix(115+i*89,150+i*5,t),mix(121+i*34,362+i*5,t));
       pad.rotation=mix(.19-i*.29,0,t);
     });
+    const close=ease((p-1.95)/.45), stow=ease((p-2.4)/.75);
+    notebook.position.set(mix(550,133,stow),mix(284,28,stow));
+    cover.scale.x=close;
+    cover.visible=close>0;
     pens.forEach((pen,i)=>{
       if(i===1){
         const align=ease((p-1.05)/.42), insert=ease((p-1.47)/.47);
-        pen.position.set(mix(708,786,align)-148*insert,mix(313,352,align));
-        pen.rotation=mix(.98,Math.PI/2,align);
+        pen.position.set(mix(158,11,align),mix(29,135,align)-60*insert);
+        pen.rotation=mix(.98,0,align);
         return;
       }
       const t=ease(p-1);
