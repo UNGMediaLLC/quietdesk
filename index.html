@@ -142,7 +142,8 @@ h1,h2{letter-spacing:-.035em}
 @keyframes quote-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-.23em)}}
 .sample,.deck-note,.slide,.deck-example,.source{border-radius:0!important;box-shadow:none}
 @media(min-width:705px){
-  .ride .hero .stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ride .hero .stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .ride .hero .label{margin-top:0}
   .ride .hero .workbar,.ride .hero .beat-nav{grid-column:1/-1;margin-block:0}
   .ride .hero h1{font-size:clamp(2rem,4vw,3.1rem);overflow-wrap:normal}
 }
@@ -164,7 +165,7 @@ h1,h2{letter-spacing:-.035em}
 <section class="hero"><div class="stop">
   <div class="workbar">Quiet Desk / by UNG Media</div>
   <div>
-    <p class="label">Document &amp; Data Services · Scroll to tidy the desk</p>
+    <p class="label">Document &amp; Data Services<br>Scroll to tidy the desk</p>
     <h1>Slides worth sharing. Spreadsheets you can trust.</h1>
     <p>Send us scattered notes for an editable presentation, or PDFs and scans for a checked Excel or CSV file. We flag anything we can’t verify.</p>
     <a class="cta" href="#quote">See what to send for a quote</a>
