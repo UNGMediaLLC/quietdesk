@@ -2605,11 +2605,11 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     notes.alpha=1-ink;slide.alpha=ink;
     pads.forEach((pad,i)=>{
       const t=ease((p-.82-i*.08)/.94);
-      pad.position.set(mix(115+i*89,171,t),mix(121+i*34,362+i*5,t));
+      pad.position.set(mix(115+i*89,171,t),mix(121+i*34,parkedSlideY+68*1.18-58+(i-2)*5,t));
       pad.rotation=mix(.19-i*.29,0,t);
     });
     const close=ease((p-1.95)/.45), stow=ease((p-2.4)/.75);
-    notebook.position.set(mix(550,80,stow),mix(284,28,stow));
+    notebook.position.set(mix(550,80,stow),mix(284,laptop.y,stow));
     cover.scale.x=close;
     cover.visible=close>0;
     pens.forEach((pen,i)=>{
@@ -2620,7 +2620,7 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
         return;
       }
       const t=ease(p-1);
-      pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t));
+      pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t)+fileSlide*4/scale);
       pen.rotation=mix(1.22-i*.24,0,t);
     });
     stickies.forEach(({note,check},i)=>{
