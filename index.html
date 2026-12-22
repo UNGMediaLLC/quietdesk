@@ -132,14 +132,17 @@ h1,h2{letter-spacing:-.035em}
 .beat-nav a{text-decoration:none}
 .beat-nav a:hover{background:var(--amber);color:var(--ink)}
 #quote:focus{outline:none}
-#quote:is(:target,:focus) h2{background:#ffedbd;box-shadow:inset 0 -.15em var(--amber)}
+.quote-title{display:table;background:linear-gradient(#ffedbd,#ffedbd) left center/0% 100% no-repeat}
+.quote-word,.quote-word span{display:inline-block}
+#quote:is(:target,:focus) .quote-title{background-size:100% 100%}
 @media(prefers-reduced-motion:no-preference){
-  #quote:is(:target,:focus) h2{animation:quote-arrival .65s ease-out both}
+  #quote:is(:target,:focus) .stop{animation:quote-settle .34s ease-out both}
+  #quote:is(:target,:focus) .quote-title{animation:quote-sweep .46s ease-in-out .34s both}
+  #quote:is(:target,:focus) .quote-word span{animation:quote-wave .32s ease-in-out calc(.8s + var(--letter)*28ms) both}
 }
-@keyframes quote-arrival{
-  0%,100%{transform:translateY(0)}
-  42%{transform:translateY(-4px);background:var(--amber)}
-}
+@keyframes quote-settle{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}75%{transform:translateY(2px)}}
+@keyframes quote-sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes quote-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-.23em)}}
 .sample,.deck-note,.slide,.deck-example,.source{border-radius:0!important;box-shadow:none}
 @media(min-width:705px){
   .ride .hero .stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -215,7 +218,7 @@ h1,h2{letter-spacing:-.035em}
   <p class="projects-note">These are just a few examples.<br>Tell us what you need and we’ll make it happen.</p>
 </div></section>
 <section class="section" id="quote" tabindex="-1"><div class="stop">
-  <h2>What to send for a quote</h2>
+  <h2 class="quote-title" aria-label="What to send for a quote"><span aria-hidden="true"><span class="quote-word"><span style="--letter:0">W</span><span style="--letter:1">h</span><span style="--letter:2">a</span><span style="--letter:3">t</span></span> <span class="quote-word"><span style="--letter:4">t</span><span style="--letter:5">o</span></span> <span class="quote-word"><span style="--letter:6">s</span><span style="--letter:7">e</span><span style="--letter:8">n</span><span style="--letter:9">d</span></span> <span class="quote-word"><span style="--letter:10">f</span><span style="--letter:11">o</span><span style="--letter:12">r</span></span> <span class="quote-word"><span style="--letter:13">a</span></span> <span class="quote-word"><span style="--letter:14">q</span><span style="--letter:15">u</span><span style="--letter:16">o</span><span style="--letter:17">t</span><span style="--letter:18">e</span></span></span></h2>
   <ol class="steps">
     <li><strong>A short sample.</strong> Send a few notes or two representative pages, with sensitive details removed.</li>
     <li><strong>The output you need.</strong> For a deck, tell us the audience and goal. For a spreadsheet, list the columns or include an import template.</li>
