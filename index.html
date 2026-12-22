@@ -2661,7 +2661,7 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
         return;
       }
       const t=ease(p-1);
-      pen.position.set(mix(647+i*61,774+i*22,t),mix(329-i*16,318,t)+fileSlide*4/scale);
+      pen.position.set(mix(647+i*61,774+i*22,t)+fileSlide*(i===0?12:0),mix(329-i*16,318,t)+fileSlide*9/scale);
       pen.rotation=mix(1.22-i*.24,0,t);
     });
     stickies.forEach(({note,check},i)=>{
