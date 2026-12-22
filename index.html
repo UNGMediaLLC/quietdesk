@@ -2597,7 +2597,9 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     const p=k+Math.max(0,Math.min(1,(scrollY-marks[k])/Math.max(1,marks[k+1]-marks[k])));
     const glide=ease(p/.72), ink=ease((p-.25)/.30);
     const fileSlide=ease((p-3.08)/.82);
-    paper.position.set(mix(mix(212,403,glide),796,fileSlide),mix(mix(290,235,glide),329,fileSlide));
+    const parkedSlideX=laptop.x+318-99*1.18;
+    const parkedSlideY=329+6/scale;
+    paper.position.set(mix(mix(212,403,glide),parkedSlideX,fileSlide),mix(mix(290,235,glide),parkedSlideY,fileSlide));
     paper.rotation=mix(-.27,0,glide);
     paper.scale.set(mix(.9,1.18,glide));
     notes.alpha=1-ink;slide.alpha=ink;
