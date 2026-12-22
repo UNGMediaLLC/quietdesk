@@ -2528,7 +2528,7 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     stopTravel();
     root.classList.add('desk-travelling');
     const from=scrollY,to=target.getBoundingClientRect().top+from;
-    const quickTravel=link.matches('.beat-nav a[href="#start"],.hero a.cta[href="#quote"]');
+    const quickTravel=link.matches('.beat-nav a[href="#start"]:last-child,.hero a.cta[href="#quote"]');
     const duration=Math.min(4200,Math.max(950,Math.abs(to-from)*1.2))/(quickTravel?2:1);
     const start=performance.now();
     function travel(now){
