@@ -16,6 +16,7 @@ h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(2.1rem,5.5vw,4.3rem);line-height:1.04;letter-spacing:-.052em;text-wrap:balance}
 h2{font-size:clamp(1.55rem,3.4vw,2.5rem);line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
 p{max-width:60ch}
+@media(min-width:705px){#pricing .stop>p,#quote .stop>p{max-width:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center;padding-block:clamp(2rem,7vw,5rem)}
 .hero p{margin-block:.9rem}
 .label,figcaption{color:var(--muted);font-size:.875rem}
@@ -168,7 +169,7 @@ h1,h2{letter-spacing:-.035em}
   <div>
     <p class="label">Document &amp; Data Services<br>Scroll to tidy the desk</p>
     <h1>Slides worth sharing. Spreadsheets you can trust.</h1>
-    <p>Send us scattered notes for an editable presentation, or PDFs and scans for a checked Excel or CSV file. We flag anything we can’t verify.</p>
+    <p>Send us scattered notes for an editable presentation, or PDFs and scans for a checked Excel or CSV file. We flag anything we can’t verify. We also organize messy folders and drives so you can find your files again.</p>
     <a class="cta" href="#quote">See what to send for a quote</a>
   </div>
   <figure class="sample desk">
@@ -183,13 +184,17 @@ h1,h2{letter-spacing:-.035em}
   </figure>
 </div></section>
 <section class="section" id="presentations"><div class="stop">
-  <h2>Presentation design</h2>
+  <h2>What we can help with</h2>
   <div class="deck-copy">
-  <p>Send meeting notes, rough bullets, or an old deck. We organize the material, write clear slide titles, and build an editable deck. Tell us who will see it and what you want them to understand or decide. We flag gaps instead of filling them in with guesses.</p>
+    <ul class="steps">
+      <li><strong>Organize your files.</strong> Find what you need in clearly named folders. Your original files stay untouched.</li>
+      <li><strong>Turn PDFs and scans into spreadsheets.</strong> Get a checked spreadsheet. We flag anything we can’t read or verify.</li>
+      <li><strong>Build a presentation.</strong> Turn rough notes or old slides into a presentation you can edit.</li>
+    </ul>
   </div>
   <div class="deck-example">
   <figure class="deck-note">
-    <figcaption>Rough notes</figcaption>
+    <figcaption>Presentation example: rough notes</figcaption>
     <p>pages approved ✓<br>final photos Mon<br>launch Tues instead?<br>ask project lead</p>
   </figure>
   <figure class="slide">
@@ -212,8 +217,9 @@ h1,h2{letter-spacing:-.035em}
     <div class="rate"><dt>Merge and clean</dt><dd class="detail">Up to 300 rows across five similar files. We standardize columns and flag conflicts.</dd><dd class="amount">$300</dd></div>
     <div class="rate"><dt>Custom batches</dt><dd class="detail">Mixed layouts, invoice-to-order matching, or a specific import template.</dd><dd class="amount">$450+</dd></div>
     <div class="rate"><dt>Presentation design</dt><dd class="detail">Editable decks. Pricing depends on the source material, slide count, and deadline.</dd><dd class="amount"><a href="#quote">Request a quote</a></dd></div>
+    <div class="rate"><dt>Document organization</dt><dd class="detail">We organize a copy of your drive or folder without changing the original. You get a simple map of your new folders and a list you can search to see where each file used to be and where it is now.</dd><dd class="amount"><a href="#quote">Request a quote</a></dd></div>
   </dl>
-  <p>These are starting prices. We confirm the price and delivery date after reviewing a sample. One round of corrections within the agreed scope is included.</p>
+  <p>Listed prices are starting prices. Custom work is quoted separately. We confirm the price and delivery date after learning what you need. One round of corrections within the agreed scope is included.</p>
 </div></section>
 <section class="section" id="industries"><div class="stop">
   <h2>Projects we can take off your plate</h2>
@@ -223,19 +229,20 @@ h1,h2{letter-spacing:-.035em}
     <li><strong>Warehouses and inventory teams:</strong> Merge stock counts and flag conflicting SKUs.</li>
     <li><strong>Bookkeepers and purchasing teams:</strong> Compare invoice lines with purchase orders and flag mismatches.</li>
     <li><strong>Consultants and project teams:</strong> Turn workshop notes or status updates into a client readout or a decision deck.</li>
-    <li><strong>Event organizers:</strong> Turn PDF programs into schedules you can sort by room, speaker, or time.</li>
+    <li><strong>Home offices and small businesses:</strong> Turn years of scattered files into clearly named folders so you can find what you need.</li>
   </ul>
   <p class="projects-note">These are just a few examples.<br>Tell us what you need and we’ll make it happen.</p>
 </div></section>
 <section class="section" id="quote" tabindex="-1"><div class="stop">
   <h2 class="quote-title" aria-label="What to send for a quote"><span aria-hidden="true"><span class="quote-word"><span style="--letter:0">W</span><span style="--letter:1">h</span><span style="--letter:2">a</span><span style="--letter:3">t</span></span> <span class="quote-word"><span style="--letter:4">t</span><span style="--letter:5">o</span></span> <span class="quote-word"><span style="--letter:6">s</span><span style="--letter:7">e</span><span style="--letter:8">n</span><span style="--letter:9">d</span></span> <span class="quote-word"><span style="--letter:10">f</span><span style="--letter:11">o</span><span style="--letter:12">r</span></span> <span class="quote-word"><span style="--letter:13">a</span></span> <span class="quote-word"><span style="--letter:14">q</span><span style="--letter:15">u</span><span style="--letter:16">o</span><span style="--letter:17">t</span><span style="--letter:18">e</span></span></span></h2>
   <ol class="steps">
-    <li><strong>A short sample.</strong> Send a few notes or two representative pages, with sensitive details removed.</li>
-    <li><strong>The output you need.</strong> For a deck, tell us the audience and goal. For a spreadsheet, list the columns or include an import template.</li>
+    <li><strong>Tell us what you need help with.</strong> A few notes or sample pages can help for slides or spreadsheets. Leave out private details. For file organization, just tell us what kinds of files you have.</li>
+    <li><strong>The output you need.</strong> For a deck, tell us the audience and goal. For a spreadsheet, list the columns you need. For file organization, tell us what you have trouble finding.</li>
     <li><strong>Size and deadline.</strong> Give us a rough slide, row, or file count and the date you need it.</li>
   </ol>
+  <p>For file organization, there’s no need to send files with your quote request. We’ll explain how to share a copy before you send anything.</p>
   <p>We ask before using cloud AI tools on your files.</p>
-  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Quiet%20Desk%20quote%20request&amp;body=Hello%21%0D%0A%0D%0AI%E2%80%99d%20like%20your%20help%20with%20%5Bbriefly%20describe%20your%20project%5D.%20Here%27s%20what%20I%20have%20so%20far%3A%0D%0A%0D%0A%5BWhat%20should%20the%20finished%20file%20look%20like%3F%5D%0D%0A%5BRoughly%20how%20many%20slides%2C%20rows%2C%20or%20files%20are%20involved%3F%5D%0D%0A%0D%0AMy%20ideal%20deadline%20is%20%5Bdate%20or%20flexible%5D.%20Please%20let%20me%20know%20if%20this%20is%20something%20you%20can%20help%20with%20and%20what%20it%20might%20cost.%0D%0A%0D%0A%5BP.S.%20If%20you%20attach%20a%20sample%2C%20please%20remove%20any%20sensitive%20details%20first.%5D%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D">Contact for a quote</a></div>
+  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Quiet%20Desk%20quote%20request&amp;body=Hello%21%0D%0A%0D%0AI%27d%20like%20a%20quote%20from%20Quiet%20Desk.%0D%0A%0D%0AWhat%20do%20you%20need%20help%20with%3F%0D%0AWhat%20would%20you%20like%20us%20to%20deliver%3F%20If%20we%27re%20organizing%20files%2C%20what%20do%20you%20have%20trouble%20finding%3F%0D%0AAbout%20how%20many%20files%2C%20pages%2C%20rows%2C%20or%20slides%20are%20involved%3F%20A%20rough%20guess%20is%20fine.%0D%0AWhen%20do%20you%20need%20it%3F%0D%0A%0D%0APlease%20leave%20out%20private%20details.%20If%20you%20need%20files%20organized%2C%20you%20don%27t%20have%20to%20send%20them%20yet.%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D">Contact for a quote</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">UNG Media - Document and Data Services<br>Made with love by Rugrat and Chip</div></footer>
