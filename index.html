@@ -105,8 +105,10 @@ html.ride body{background:#263c33}
 html.ride{scroll-snap-type:y mandatory}
 html.ride.desk-travelling{scroll-snap-type:none}
 .ride footer{scroll-snap-align:end}
+:root{--desk-height-ratio:.36;--desk-clearance-height:37.85dvh}
+@media(width > 44rem) and (height <= 48rem){:root{--desk-height-ratio:.25;--desk-clearance-height:26.28dvh}}
 /* Match the Pixi desk's 492px shadow edge at the rendered scale. */
-.ride main>section{scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-start;padding-top:calc(max(12px,2.5dvh) + min(52.48vw,44.154dvh) + 16px);padding-bottom:var(--space-20)}
+.ride main>section{scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-start;padding-top:calc(max(12px,2.5dvh) + min(49.2vw,var(--desk-clearance-height)) + 16px);padding-bottom:var(--space-20)}
 .ride main>section>.stop{width:min(100%,52rem);margin-inline:auto}
 .beat-nav{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);margin-top:var(--space-16);border-top:1px solid #ded8cb;padding-top:var(--space-8)}
 .beat-nav a{padding:var(--space-8)}
@@ -184,6 +186,21 @@ h1,h2{letter-spacing:-.035em}
 }
 .beat-nav{flex-wrap:wrap}
 .amount a{display:inline-flex;align-items:center;min-height:3rem}
+.folder-example{margin-top:var(--space-16);padding:var(--space-12);border:1px solid var(--line);background:#fff4d8}
+.folder-example figcaption,.folder-example dt{font-weight:700;color:var(--green)}
+.folder-example dl{display:grid;gap:var(--space-8);margin:var(--space-8) 0}
+.folder-example dd{margin:0;overflow-wrap:anywhere}
+.folder-example dl>div{min-width:0}
+@media(width > 44rem){.folder-example dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quote-contact{gap:var(--space-12)}
+.quote-address{font-size:.875rem;color:var(--muted)}
+.quote-address span{font-weight:650;user-select:all}
+.ride .hero h1{font-size:clamp(1.85rem,4.5vw,2.6rem)}
+@media(width <= 23rem){
+  .hero p{margin-block:var(--space-8)}
+  .hero .workbar{margin-bottom:var(--space-8)}
+  .ride .hero h1{font-size:1.7rem}
+}
 </style>
 <body>
 <div class="desk-splash" aria-hidden="true"><div class="desk-splash-card">Quiet Desk / by UNG Media</div></div>
@@ -193,7 +210,7 @@ h1,h2{letter-spacing:-.035em}
   <div>
     <p class="label">Document &amp; Data Services<br>Scroll to tidy the desk</p>
     <h1>Slides worth sharing. Spreadsheets you can trust.</h1>
-    <p>Send us scattered notes for an editable presentation, or PDFs and scans for a checked Excel or CSV file. We flag anything we can’t verify. We also organize messy folders and drives so you can find your files again.</p>
+    <p>Turn rough notes into editable slides, PDFs into checked spreadsheets, or scattered files into folders you can search.</p>
     <a class="cta" href="#quote">See what to send for a quote</a>
   </div>
   <figure class="sample desk">
@@ -255,7 +272,14 @@ h1,h2{letter-spacing:-.035em}
     <li><strong>Consultants and project teams:</strong> Turn workshop notes or status updates into a client readout or a decision deck.</li>
     <li><strong>Home offices and small businesses:</strong> Turn years of scattered files into clearly named folders so you can find what you need.</li>
   </ul>
-  <p class="projects-note">These are just a few examples.<br>Tell us what you need and we’ll make it happen.</p>
+  <figure class="folder-example">
+    <figcaption>File organization example</figcaption>
+    <dl>
+      <div><dt>Before</dt><dd><code>Desktop/Downloads/scan0042.pdf</code></dd></div>
+      <div><dt>After</dt><dd><code>Finance/Invoices/2026/Acme-1042.pdf</code></dd></div>
+    </dl>
+    <p>Your original stays untouched. A searchable file list records both paths.</p>
+  </figure>
 </div></section>
 <section class="section" id="quote" tabindex="-1"><div class="stop">
   <h2 class="quote-title" aria-label="What to send for a quote"><span aria-hidden="true"><span class="quote-word"><span style="--letter:0">W</span><span style="--letter:1">h</span><span style="--letter:2">a</span><span style="--letter:3">t</span></span> <span class="quote-word"><span style="--letter:4">t</span><span style="--letter:5">o</span></span> <span class="quote-word"><span style="--letter:6">s</span><span style="--letter:7">e</span><span style="--letter:8">n</span><span style="--letter:9">d</span></span> <span class="quote-word"><span style="--letter:10">f</span><span style="--letter:11">o</span><span style="--letter:12">r</span></span> <span class="quote-word"><span style="--letter:13">a</span></span> <span class="quote-word"><span style="--letter:14">q</span><span style="--letter:15">u</span><span style="--letter:16">o</span><span style="--letter:17">t</span><span style="--letter:18">e</span></span></span></h2>
@@ -266,7 +290,7 @@ h1,h2{letter-spacing:-.035em}
   </ol>
   <p>For file organization, there’s no need to send files with your quote request. We’ll explain how to share a copy before you send anything.</p>
   <p>We ask before using cloud AI tools on your files.</p>
-  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Quiet%20Desk%20quote%20request&amp;body=Hello%21%0D%0A%0D%0AI%27d%20like%20a%20quote%20from%20Quiet%20Desk.%0D%0A%0D%0AWhat%20do%20you%20need%20help%20with%3F%0D%0AWhat%20would%20you%20like%20us%20to%20deliver%3F%20If%20we%27re%20organizing%20files%2C%20what%20do%20you%20have%20trouble%20finding%3F%0D%0AAbout%20how%20many%20files%2C%20pages%2C%20rows%2C%20or%20slides%20are%20involved%3F%20A%20rough%20guess%20is%20fine.%0D%0AWhen%20do%20you%20need%20it%3F%0D%0A%0D%0APlease%20leave%20out%20private%20details.%20If%20you%20need%20files%20organized%2C%20you%20don%27t%20have%20to%20send%20them%20yet.%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D">Contact for a quote</a></div>
+  <div class="quote-contact"><a class="cta" href="mailto:Ungmediallc@gmail.com?subject=Quiet%20Desk%20quote%20request&amp;body=Hello%21%0D%0A%0D%0AI%27d%20like%20a%20quote%20from%20Quiet%20Desk.%0D%0A%0D%0AWhat%20do%20you%20need%20help%20with%3F%0D%0AWhat%20would%20you%20like%20us%20to%20deliver%3F%20If%20we%27re%20organizing%20files%2C%20what%20do%20you%20have%20trouble%20finding%3F%0D%0AAbout%20how%20many%20files%2C%20pages%2C%20rows%2C%20or%20slides%20are%20involved%3F%20A%20rough%20guess%20is%20fine.%0D%0AWhen%20do%20you%20need%20it%3F%0D%0A%0D%0APlease%20leave%20out%20private%20details.%20If%20you%20need%20files%20organized%2C%20you%20don%27t%20have%20to%20send%20them%20yet.%0D%0A%0D%0AThanks%2C%0D%0A%5BYour%20name%5D">Open email draft</a><p class="quote-address">Using webmail? Copy <span>ungmediallc@gmail.com</span>.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap">UNG Media - Document and Data Services<br>Made with love by Rugrat and Chip</div></footer>
@@ -2560,7 +2584,14 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
     stopTravel();
     root.classList.add('desk-travelling');
     const from=scrollY,to=target.getBoundingClientRect().top+from;
-    const quickTravel=link.matches('.beat-nav a[href="#start"]:last-child,.hero a.cta[href="#quote"]');
+    if(link.matches('.hero .cta') || event.detail===0){
+      if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+      target.scrollIntoView({behavior:'instant'});
+      target.querySelector('h1,h2').focus({preventScroll:true});
+      stopTravel();
+      return;
+    }
+    const quickTravel=link.matches('.beat-nav a[href="#start"]:last-child');
     const duration=Math.min(4200,Math.max(950,Math.abs(to-from)*1.2))/(quickTravel?2:1);
     const start=performance.now();
     function travel(now){
@@ -2664,7 +2695,8 @@ Deprecated since v${r}`),console.warn(i))),yy[t]=!0}async function iM(r,t,e=200)
   function draw(){
     const w=innerWidth,h=innerHeight;
     if(app.screen.width!==w||app.screen.height!==h)app.renderer.resize(w,h);
-    const scale=Math.min(w*.96/900,h*.42/468);
+    const deskHeightRatio=parseFloat(getComputedStyle(root).getPropertyValue('--desk-height-ratio'));
+    const scale=Math.min(w*.90/900,h*deskHeightRatio/468);
     desk.scale.set(scale);
     desk.position.set((w-900*scale)/2,Math.max(12,h*.025));
     const marks=stops.map(e=>e.getBoundingClientRect().top+scrollY);
